@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Habit's tracker</title>
+    <link href="https://fonts.googleapis.com/css2?family=Saira+Stencil+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <h1>My habits</h1>
+<h2> Your habits build your life: click on the habit you've done to built one more brick</h2>
+    <div class="table-wrapper">
+    <table border="1">
+    <tr>
+        <th></th>
+        <th></th>
+        {% for date in dates %}
+            <th>{{ date }}</th>
+        {% endfor %}
+    </tr>
+    {% for habit in habits %}
+    <tr>
+       <td>
+    <form action="/delete" method="POST" class="delete-form">
+        <input type="hidden" name="habit_id" value="{{ habit['id'] }}">
+        <button type="submit">🗑</button>
+    </form>
+</td>
+<td>{{ habit['name'] }}</td>
+        {% for date in dates %}
+        <td>
+            <form action="/toggle" method="POST" class="toggle-form">
+                <input type="hidden" name="habit_id" value="{{ habit['id'] }}">
+                <input type="hidden" name="date" value="{{ date }}">
+                <button type="submit" class="{% if (habit['id'], date) in done %}brick{% else %}empty{% endif %}">
+</button>
+            </form>
+        </td>
+        {% endfor %}
+    </tr>
+    {% endfor %}
+
+        <tr>
+    <th></th>
+    <td>
+        <form action="/add" method="POST">
+            <input type="text" name="habit_name" placeholder="New habit">
+        </form>
+    <td colspan="1000"></td>
+    </td>
+</tr>
+</table>
+</div>
+</body>
+</html>
